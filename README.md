@@ -1,11 +1,11 @@
 # 🏗️ DevOps Lab Infra
 
-[![Vagrant](https://img.shields.io/badge/Vagrant-Provisioning-1868F2?logo=vagrant&logoColor=white)](https://www.vagrantup.com/)
-[![Ansible](https://img.shields.io/badge/Ansible-Automation-EE0000?logo=ansible&logoColor=white)](https://www.ansible.com/)
-[![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white)](https://www.jenkins.io/)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-Cluster-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
-[![Helm](https://img.shields.io/badge/Helm-Chart-0F1689?logo=helm&logoColor=white)](https://helm.sh/)
-[![License](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-blue.svg)](LICENSE)
+[![Vagrant](https://img.shields.io/badge/Vagrant-Provisioning-1868F2?logo=vagrant&logoColor=white&style=for-the-badge)](https://www.vagrantup.com/)
+[![Ansible](https://img.shields.io/badge/Ansible-Automation-EE0000?logo=ansible&logoColor=white&style=for-the-badge)](https://www.ansible.com/)
+[![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white&style=for-the-badge)](https://www.jenkins.io/)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Cluster-326CE5?logo=kubernetes&logoColor=white&style=for-the-badge)](https://kubernetes.io/)
+[![Helm](https://img.shields.io/badge/Helm-Chart-0F1689?logo=helm&logoColor=white&style=for-the-badge)](https://helm.sh/)
+[![License](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-blue.svg?style=for-the-badge)](LICENSE)
 
 This repository provisions and configures the infrastructure layer for a small DevOps lab environment based on Vagrant, Ansible, Jenkins, and Kubernetes. It is designed to create two virtual machines:
 
