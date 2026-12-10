@@ -1,0 +1,22 @@
+---
+- name: Install smee-client
+  community.general.npm:
+    name: smee-client
+    global: true
+    state: present
+
+- name: Create smee systemd service
+  ansible.builtin.template:
+    src: smee.service.j2
+    dest: /etc/systemd/system/smee.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart smee
+
+- name: Enable and start smee
+  ansible.builtin.systemd:
+    name: smee
+    enabled: true
+    state: started
+    daemon_reload: true

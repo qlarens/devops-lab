@@ -1,0 +1,31 @@
+---
+- name: Add Ingress NGINX Helm repository
+  kubernetes.core.helm_repository:
+    name: ingress-nginx
+    repo_url: https://kubernetes.github.io/ingress-nginx
+
+- name: Check if Ingress NGINX is already installed
+  kubernetes.core.helm_info:
+    kubeconfig: "{{ kubeconfig }}"
+    name: ingress-nginx
+    namespace: ingress-nginx
+  register: ingress_nginx_check
+  failed_when: false
+  changed_when: false
+
+- name: Install Ingress NGINX controller
+  kubernetes.core.helm:
+    kubeconfig: "{{ kubeconfig }}"
+    name: ingress-nginx
+    chart_ref: ingress-nginx/ingress-nginx
+    release_namespace: ingress-nginx
+    create_namespace: true
+    update_repo_cache: true
+    state: present
+    values:
+      controller:
+        extraArgs:
+          update-status: "false"
+        service:
+          type: LoadBalancer
+  when: ingress_nginx_check.status is not defined

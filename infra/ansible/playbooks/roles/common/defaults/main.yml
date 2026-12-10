@@ -1,8 +1,8 @@
 ---
-  common_packages:
-    - curl
-    - ca-certificates
-    - gnupg
-    - lsb-release
-    - git
-    - gettext-base
+common_packages:
+  - curl
+  - ca-certificates
+  - gnupg
+  - lsb-release
+  - git
+  - gettext-base

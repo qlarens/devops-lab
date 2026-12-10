@@ -1,0 +1,70 @@
+---
+- name: Add Prometheus Community Helm repository
+  kubernetes.core.helm_repository:
+    name: prometheus-community
+    repo_url: https://prometheus-community.github.io/helm-charts
+
+- name: Wait for NGINX Ingress controller pods to be ready
+  ansible.builtin.command:
+    cmd: >
+      kubectl wait --namespace ingress-nginx
+      --for=condition=ready pod
+      --selector=app.kubernetes.io/component=controller
+      --timeout=180s
+  environment:
+    KUBECONFIG: "{{ kubeconfig }}"
+  register: wait_result
+  changed_when: false
+
+- name: Install Kube-Prometheus-Stack Helm chart
+  kubernetes.core.helm:
+    kubeconfig: "{{ kubeconfig }}"
+    name: kube-prometheus-stack
+    chart_ref: prometheus-community/kube-prometheus-stack
+    release_namespace: monitoring
+    create_namespace: true
+    update_repo_cache: true
+    state: present
+    values:
+      prometheus:
+        prometheusSpec:
+          serviceMonitorSelectorNilUsesHelmValues: false
+          podMonitorSelectorNilUsesHelmValues: false
+          ruleSelectorNilUsesHelmValues: false
+        ingress:
+          enabled: true
+          ingressClassName: nginx
+          hosts:
+            - prometheus.{{ vagrant_base_ip }}.11.nip.io
+          paths:
+            - /
+          pathType: Prefix
+      grafana:
+        adminUser: "{{ grafana_admin_user }}"
+        adminPassword: "{{ grafana_admin_password }}"
+        ingress:
+          enabled: true
+          ingressClassName: nginx
+          hosts:
+            - grafana.{{ vagrant_base_ip }}.11.nip.io
+          paths:
+            - path: /
+              pathType: Prefix
+      alertmanager:
+        ingress:
+          enabled: true
+          ingressClassName: nginx
+          hosts:
+            - alertmanager.{{ vagrant_base_ip }}.11.nip.io
+          paths:
+            - /
+          pathType: Prefix
+
+- name: Show URL
+  ansible.builtin.debug:
+    msg:
+      - "=========================================="
+      - "Grafana:    http://grafana.{{ vagrant_base_ip }}.11.nip.io"
+      - "Prometheus: http://prometheus.{{ vagrant_base_ip }}.11.nip.io"
+      - "Alertmanager: http://alertmanager.{{ vagrant_base_ip }}.11.nip.io"
+      - "=========================================="

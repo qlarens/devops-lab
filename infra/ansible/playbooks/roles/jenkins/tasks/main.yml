@@ -1,0 +1,27 @@
+---
+- name: Create apt keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Install Java
+  ansible.builtin.include_tasks: tools/java.yml
+
+- name: Install Jenkins
+  ansible.builtin.include_tasks: install.yml
+
+- name: Install Jenkins plugins
+  ansible.builtin.include_tasks: config/plugins.yml
+
+- name: Configure Jenkins as code
+  ansible.builtin.include_tasks: config/jcasc.yml
+
+- name: Install Docker
+  ansible.builtin.include_tasks: tools/docker.yml
+
+- name: Install Node.js
+  ansible.builtin.include_tasks: tools/nodejs.yml
+
+- name: Install kubectl
+  ansible.builtin.include_tasks: tools/kubectl.yml

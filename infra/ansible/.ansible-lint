@@ -1,0 +1,5 @@
+---
+# Role variables are intentionally short (k3s_version, jenkins_home, ...)
+# instead of being prefixed with the role name.
+skip_list:
+  - var-naming[no-role-prefix]
