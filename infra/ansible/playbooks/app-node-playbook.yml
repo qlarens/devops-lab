@@ -2,9 +2,7 @@
 - name: Configure app node
   hosts: app-node
   become: true
-  collections:
-    - kubernetes.core
   roles:
     - role: common
-    - role: devopslab.app-node
-    - role: devopslab.kubernetes-rbac
+    - role: app_node
+    - role: k8s_rbac

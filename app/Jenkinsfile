@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         REGISTRY    = "ghcr.io"
-        IMAGE_NAME  = "devops-lab-app"
+        IMAGE_NAME  = "qlarens/devops-lab"
         GHCR_EMAIL  = "example@example.com"
     }
 

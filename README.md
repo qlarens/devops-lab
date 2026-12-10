@@ -7,6 +7,8 @@
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://www.docker.com/)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/)
 
+[![Lint](https://github.com/qlarens/devops-lab/actions/workflows/lint.yml/badge.svg)](https://github.com/qlarens/devops-lab/actions/workflows/lint.yml)
+
 An end-to-end CI/CD lab built from scratch: two VMs are provisioned with Vagrant and configured with Ansible, Jenkins builds a Flask app into a Docker image, pushes it to GHCR, and deploys it to a k3s cluster with NGINX Ingress and monitoring.
 
 ## Architecture
@@ -43,7 +45,8 @@ flowchart LR
 ```bash
 git clone https://github.com/qlarens/devops-lab.git
 cd devops-lab/infra
-# fill in ansible/inventory/group_vars/all/secrets.yml first
+cp ansible/inventory/group_vars/all/secrets.yml.example ansible/inventory/group_vars/all/secrets.yml
+# edit secrets.yml: GHCR token, admin passwords, Smee URL
 ./start.sh
 ```
 
@@ -63,6 +66,7 @@ docker compose up --build
 - Container build and publishing to GitHub Container Registry
 - Kubernetes deployment with RBAC-scoped service account, Ingress and health checks
 - Monitoring stack installed via Helm
+- Secrets kept out of git, linting in GitHub Actions (yamllint, ansible-lint, hadolint)
 
 ## License
 

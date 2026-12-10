@@ -1,3 +1,4 @@
+---
 name: flask
 services:
   web-app:

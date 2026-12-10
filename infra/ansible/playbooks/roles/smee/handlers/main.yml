@@ -1,0 +1,6 @@
+---
+- name: Restart smee
+  ansible.builtin.systemd:
+    name: smee
+    state: restarted
+    daemon_reload: true

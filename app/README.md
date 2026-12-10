@@ -1,4 +1,4 @@
-# ⚙️ DevOps Lab App
+# ⚙️ DevOps Lab — Application
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white&style=for-the-badge)](https://flask.palletsprojects.com/)
@@ -7,11 +7,11 @@
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white&style=for-the-badge)](https://www.jenkins.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](../LICENSE)
 
-A lightweight Flask-based sample application used as the deployment target in a DevOps lab environment. The repository demonstrates a simple containerized web service that can be built with Docker, run locally with Docker Compose, and deployed into a Kubernetes cluster through a Jenkins CI/CD pipeline.
+A lightweight Flask-based sample application used as the deployment target in a DevOps lab environment. It is a simple containerized web service that can be built with Docker, run locally with Docker Compose, and deployed into a Kubernetes cluster through a Jenkins CI/CD pipeline.
 
 ## Project Purpose
 
-This repository is intentionally small and focused on showcasing:
+The application is intentionally small and focused on showcasing:
 
 - a minimal Python web service
 - containerization with Docker
@@ -42,7 +42,7 @@ The application is implemented in [main.py](main.py) and is served by Gunicorn i
 ## Repository Structure
 
 ```text
-.
+app/
 ├── Dockerfile
 ├── Jenkinsfile
 ├── docker-compose.yml
@@ -91,13 +91,13 @@ The Docker image is defined in [Dockerfile](Dockerfile).
 ### Build the image
 
 ```bash
-docker build -t devops-lab-app:latest .
+docker build -t devops-lab:latest .
 ```
 
 ### Run the image locally
 
 ```bash
-docker run -p 8000:8000 devops-lab-app:latest
+docker run -p 8000:8000 devops-lab:latest
 ```
 
 ## Kubernetes Deployment
@@ -118,7 +118,7 @@ The Kubernetes manifests in the [k8s](k8s) directory are templates used during d
 
 ## CI/CD Pipeline
 
-The Jenkins pipeline is defined in [Jenkinsfile](Jenkinsfile).
+The Jenkins pipeline is defined in [Jenkinsfile](Jenkinsfile). Jenkins runs it from the repository root, so the build context and manifests are referenced as `app/` and `app/k8s/`.
 
 ### Pipeline stages
 
@@ -138,8 +138,8 @@ The pipeline expects the following Jenkins credentials:
 The pipeline also uses the environment variables:
 
 - `REGISTRY = ghcr.io`
-- `IMAGE_NAME = gutamurr/devops-lab-app`
-- `GHCR_EMAIL = gutamurr@gmail.com`
+- `IMAGE_NAME = qlarens/devops-lab` (image: `ghcr.io/qlarens/devops-lab`)
+- `GHCR_EMAIL` — email used for the registry pull secret
 
 ## Deployment Notes
 

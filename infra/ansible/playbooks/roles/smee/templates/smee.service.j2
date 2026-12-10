@@ -1,0 +1,13 @@
+[Unit]
+Description=Smee client - forwards GitHub webhooks to Jenkins
+After=network-online.target jenkins.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/env smee --url {{ smee_url }} --target {{ smee_target }}
+Restart=always
+RestartSec=5
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

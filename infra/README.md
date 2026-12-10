@@ -1,4 +1,4 @@
-# 🏗️ DevOps Lab Infra
+# 🏗️ DevOps Lab — Infrastructure
 
 [![Vagrant](https://img.shields.io/badge/Vagrant-Provisioning-1868F2?logo=vagrant&logoColor=white&style=for-the-badge)](https://www.vagrantup.com/)
 [![Ansible](https://img.shields.io/badge/Ansible-Automation-EE0000?logo=ansible&logoColor=white&style=for-the-badge)](https://www.ansible.com/)
@@ -7,7 +7,7 @@
 [![Helm](https://img.shields.io/badge/Helm-Chart-0F1689?logo=helm&logoColor=white&style=for-the-badge)](https://helm.sh/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](../LICENSE)
 
-This repository provisions and configures the infrastructure layer for a small DevOps lab environment based on Vagrant, Ansible, Jenkins, and Kubernetes. It is designed to create two virtual machines:
+This directory provisions and configures the infrastructure layer for a small DevOps lab environment based on Vagrant, Ansible, Jenkins, and Kubernetes. It is designed to create two virtual machines:
 
 - a Jenkins node
 - an application node
@@ -16,7 +16,7 @@ The infrastructure setup prepares the environment for CI/CD automation, containe
 
 ## Project Goal
 
-The repository is meant to automate the provisioning of a practical lab topology that demonstrates:
+This part of the project automates the provisioning of a practical lab topology that demonstrates:
 
 - VM bootstrap with Vagrant
 - machine configuration with Ansible
@@ -45,21 +45,29 @@ The lab topology is split into two nodes:
 ## Repository Structure
 
 ```text
-.
-├── ansible.sh
+infra/
 ├── start.sh
+├── ansible.sh
+├── vagrant_up.sh / vagrant_halt.sh / vagrant_restart.sh / vagrant_destroy.sh
 ├── vagrant/
 │   └── Vagrantfile
-├── vagrant_up.sh
-├── vagrant_halt.sh
-├── vagrant_restart.sh
-├── vagrant_destroy.sh
 └── ansible/
+    ├── requirements.yml          # required Ansible collections
     ├── inventory/
+    │   ├── hosts
+    │   └── group_vars/
+    │       └── all/
+    │           ├── main.yml
+    │           └── secrets.yml.example
     └── playbooks/
         ├── app-node-playbook.yml
         ├── jenkins-node-playbook.yml
         └── roles/
+            ├── common/
+            ├── app_node/
+            ├── k8s_rbac/
+            ├── jenkins/
+            └── smee/
 ```
 
 ## Infrastructure Components
@@ -95,24 +103,44 @@ The playbooks in the [ansible](ansible) directory provision the nodes.
 
 ### Roles
 
-The repository uses a set of reusable roles:
+The project uses a set of reusable roles:
 
 - `common`
   - common OS preparation and shared setup
 
-- `devopslab.app-node`
+- `app_node`
   - installs tools on the Kubernetes node, including Helm, ingress controller support, and monitoring components
 
-- `devopslab.jenkins`
+- `jenkins`
   - installs Jenkins, Docker support, and Jenkins configuration-as-code settings
 
-- `devopslab.kubernetes-rbac`
+- `k8s_rbac`
   - creates a ServiceAccount and RBAC binding for Jenkins deployment access
 
-- `gutamurr.smee`
+- `smee`
   - installs and configures the Smee client service for GitHub webhook forwarding
 
 ## Bootstrapping the Environment
+
+### 1. Configure secrets
+
+Credentials are kept out of git. Create your own secrets file from the example and fill in real values:
+
+```bash
+cd infra/ansible/inventory/group_vars/all
+cp secrets.yml.example secrets.yml
+```
+
+`secrets.yml` is listed in `.gitignore`. To keep it encrypted at rest, run `ansible-vault encrypt secrets.yml` and add `--ask-vault-pass` when running playbooks.
+
+### 2. Install Ansible collections
+
+```bash
+cd infra/ansible
+ansible-galaxy collection install -r requirements.yml
+```
+
+The startup scripts run this step automatically.
 
 ### Option 1: Full startup script
 
@@ -144,7 +172,7 @@ ansible-playbook -i inventory playbooks/app-node-playbook.yml playbooks/jenkins-
 
 ## Helper Scripts
 
-The repo includes convenience commands:
+Convenience commands:
 
 - [vagrant_up.sh](vagrant_up.sh) — start the VMs
 - [vagrant_halt.sh](vagrant_halt.sh) — halt the VMs
@@ -168,7 +196,7 @@ The actual hosts are mapped to the VM names created by Vagrant.
 Key variables are stored in:
 
 - [ansible/inventory/group_vars/all/main.yml](ansible/inventory/group_vars/all/main.yml)
-- [ansible/inventory/group_vars/all/secrets.yml](ansible/inventory/group_vars/all/secrets.yml)
+- [ansible/inventory/group_vars/all/secrets.yml.example](ansible/inventory/group_vars/all/secrets.yml.example) — template for `secrets.yml` (GHCR credentials, admin passwords, Smee URL)
 
 The default base IP is `192.168.254` and can be overridden using the `VAGRANT_BASE_IP` environment variable.
 
@@ -184,7 +212,7 @@ The Jenkins role installs:
 
 The JCasC template is defined in:
 
-- [ansible/playbooks/roles/devopslab.jenkins/templates/jenkins.yaml.j2](ansible/playbooks/roles/devopslab.jenkins/templates/jenkins.yaml.j2)
+- [ansible/playbooks/roles/jenkins/templates/jenkins.yaml.j2](ansible/playbooks/roles/jenkins/templates/jenkins.yaml.j2)
 
 This config provides:
 
@@ -217,21 +245,23 @@ This provides the ingress path and observability layer for the sample applicatio
 
 ## Smee Webhook Forwarding
 
-The `gutamurr.smee` role installs the Smee client service and forwards GitHub webhook traffic to the local Jenkins endpoint. This is useful for triggering Jenkins jobs from GitHub events during the lab workflow.
+The `smee` role installs the [Smee](https://smee.io) client as a systemd service and forwards GitHub webhook traffic to the local Jenkins endpoint. This is useful for triggering Jenkins jobs from GitHub events during the lab workflow.
 
 ## Prerequisites
 
-To use this repository successfully, you will need:
+You will need:
 
 - Vagrant
 - VirtualBox
-- Ansible
+- Ansible (with the collections from `requirements.yml`)
 - SSH access to the provisioned VMs
 - a working network bridge environment for Vagrant public networking
 
 ## Notes
 
-The repository is designed as a lab-oriented environment and includes example credentials and templates that must be adapted for a production or shared environment.
+This is a lab-oriented environment. Default usernames and lab-friendly settings must be reviewed before using it in a production or shared environment.
+
+The generated Jenkins kubeconfig is written to `ansible/playbooks/files/`, which is git-ignored because it contains a cluster token.
 
 ## License
 

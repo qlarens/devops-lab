@@ -1,3 +1,7 @@
 .vscode
 .vagrant
 .env
+
+# Secrets and generated credentials
+infra/ansible/inventory/group_vars/all/secrets.yml
+infra/ansible/playbooks/files/
