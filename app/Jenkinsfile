@@ -29,7 +29,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh "docker build -t ${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                sh "docker build -t ${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG} -t ${REGISTRY}/${IMAGE_NAME}:latest app"
             }
         }
 
@@ -70,11 +70,11 @@ pipeline {
                             --docker-email="${GHCR_EMAIL}" \
                             --dry-run=client -o yaml | kubectl apply -f -
 
-                        envsubst '\${FULL_IMAGE}' < k8s/deployment.yaml.template | kubectl apply -f -
-                        kubectl apply -f k8s/service.yaml
+                        envsubst '\${FULL_IMAGE}' < app/k8s/deployment.yaml.template | kubectl apply -f -
+                        kubectl apply -f app/k8s/service.yaml
 
                         export NODE_IP="${VAGRANT_BASE_IP}.11"
-                        envsubst '\${NODE_IP}' < k8s/ingress.yaml.template | kubectl apply -f -
+                        envsubst '\${NODE_IP}' < app/k8s/ingress.yaml.template | kubectl apply -f -
 
                         kubectl rollout status deployment/app -n devops-lab
                     """
