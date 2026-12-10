@@ -38,12 +38,12 @@ jobs:
             scm {
               git {
                 remote {
-                  url('https://github.com/qlarens/devops-lab-app.git')
+                  url('https://github.com/qlarens/devops-lab.git')
                 }
                 branch('*/master')
               }
             }
-            scriptPath('Jenkinsfile')
+            scriptPath('app/Jenkinsfile')
             lightweight(true)
           }
         }
