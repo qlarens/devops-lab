@@ -1,12 +1,11 @@
 # 🧪 DevOps Lab
 
-[![Vagrant](https://img.shields.io/badge/Vagrant-1868F2?logo=vagrant&logoColor=white&style=for-the-badge)](https://www.vagrantup.com/)
-[![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white&style=for-the-badge)](https://www.ansible.com/)
-[![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white&style=for-the-badge)](https://www.jenkins.io/)
-[![Kubernetes](https://img.shields.io/badge/k3s-326CE5?logo=kubernetes&logoColor=white&style=for-the-badge)](https://k3s.io/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://www.docker.com/)
-[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/)
-
+[![Vagrant](https://img.shields.io/badge/Vagrant-1868F2?logo=vagrant&logoColor=white)](https://www.vagrantup.com/)
+[![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white)](https://www.ansible.com/)
+[![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white)](https://www.jenkins.io/)
+[![Kubernetes](https://img.shields.io/badge/k3s-326CE5?logo=kubernetes&logoColor=white)](https://k3s.io/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Lint](https://github.com/qlarens/devops-lab/actions/workflows/lint.yml/badge.svg)](https://github.com/qlarens/devops-lab/actions/workflows/lint.yml)
 
 An end-to-end CI/CD lab built from scratch: two VMs are provisioned with Vagrant and configured with Ansible, Jenkins builds a Flask app into a Docker image, pushes it to GHCR, and deploys it to a k3s cluster with NGINX Ingress and monitoring.
