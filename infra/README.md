@@ -5,7 +5,7 @@
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white&style=for-the-badge)](https://www.jenkins.io/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-Cluster-326CE5?logo=kubernetes&logoColor=white&style=for-the-badge)](https://kubernetes.io/)
 [![Helm](https://img.shields.io/badge/Helm-Chart-0F1689?logo=helm&logoColor=white&style=for-the-badge)](https://helm.sh/)
-[![License](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-blue.svg?style=for-the-badge)](../LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](../LICENSE)
 
 This repository provisions and configures the infrastructure layer for a small DevOps lab environment based on Vagrant, Ansible, Jenkins, and Kubernetes. It is designed to create two virtual machines:
 
@@ -235,4 +235,4 @@ The repository is designed as a lab-oriented environment and includes example cr
 
 ## License
 
-This repository is distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. See [LICENSE](../LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](../LICENSE) for details.

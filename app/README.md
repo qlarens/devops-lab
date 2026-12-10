@@ -5,7 +5,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://www.docker.com/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-Deployment-326CE5?logo=kubernetes&logoColor=white&style=for-the-badge)](https://kubernetes.io/)
 [![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white&style=for-the-badge)](https://www.jenkins.io/)
-[![License](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-blue.svg?style=for-the-badge)](../LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](../LICENSE)
 
 A lightweight Flask-based sample application used as the deployment target in a DevOps lab environment. The repository demonstrates a simple containerized web service that can be built with Docker, run locally with Docker Compose, and deployed into a Kubernetes cluster through a Jenkins CI/CD pipeline.
 
@@ -168,4 +168,4 @@ This endpoint can be used for liveness/readiness checks in container or Kubernet
 
 ## License
 
-This repository is distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. See [LICENSE](../LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](../LICENSE) for details.

@@ -66,4 +66,4 @@ docker compose up --build
 
 ## License
 
-[CC BY-NC-ND 4.0](LICENSE)
+[MIT](LICENSE)
